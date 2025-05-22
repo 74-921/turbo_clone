@@ -8,7 +8,6 @@
     &bull;
     <%= link_to "Delete",
                 article_path(article),
-                method: :delete,
-                form: { style: "display: inline;"} %>
+                data: { turbo_method: :delete } %>
   </div>
 <% end %>
