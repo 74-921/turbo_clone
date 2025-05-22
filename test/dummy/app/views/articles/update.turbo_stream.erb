@@ -1,5 +1,12 @@
-<turbo-stream target="<%= dom_id(@article) %>" action="replace">
-  <template>
-    <%= render partial: "articles/article", locals: { article: @article }, formats: :html %>
-  </template>
-</turbo-stream>
+<%= turbo_stream.replace(@article) %>
+
+<%#
+  Previous implementation without a helper.
+%>
+<% if false %>
+  <turbo-stream target="<%= dom_id(@article) %>" action="replace">
+    <template>
+      <%= render partial: "articles/article", locals: { article: @article }, formats: :html %>
+    </template>
+  </turbo-stream>
+<% end %>
