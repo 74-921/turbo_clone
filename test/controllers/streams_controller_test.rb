@@ -1,6 +1,6 @@
 require "test_helper"
 
-class TurboClone::StreamsHelperTest < ActionDispatch::IntegrationTest
+class TurboClone::StreamsControllerTest < ActionDispatch::IntegrationTest
   test "create with respond to" do
     post(articles_path, params: { article: { content: "something" } })
     assert_redirected_to articles_path
@@ -32,5 +32,19 @@ class TurboClone::StreamsHelperTest < ActionDispatch::IntegrationTest
     delete(article_path(article), as: :turbo_stream)
     assert_turbo_stream(action: "remove", target: article)
     assert_not Article.exists?(article.id)
+  end
+
+  test "show all turbo actions" do
+    article = Article.create!(content: "something")
+
+    get article_path(article), as: :turbo_stream
+
+    assert_dom_equal <<~HTML, @response.body
+      <turbo-stream action="remove" target="#{dom_id(article)}"></turbo-stream>
+      <turbo-stream action="update" target="#{dom_id(article)}"><template>#{render(article)}</template></turbo-stream>
+      <turbo-stream action="replace" target="#{dom_id(article)}"><template>Something else</template></turbo-stream>
+      <turbo-stream action="prepend" target="articles"><template>#{render(article)}</template></turbo-stream>
+      <turbo-stream action="prepend" target="articles"><template>#{render(article)}</template></turbo-stream>
+    HTML
   end
 end
