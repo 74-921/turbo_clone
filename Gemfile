@@ -7,3 +7,4 @@ gem "sqlite3"
 gem "propshaft"
 gem "rubocop-rails-omakase", require: false
 gem "importmap-rails"
+gem "redis"
