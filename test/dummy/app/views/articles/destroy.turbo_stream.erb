@@ -1,2 +1,9 @@
-<turbo-stream target="<%= dom_id(@article) %>" action="remove">
-</turbo-stream>
+<%= turbo_stream.remove(@article) %>
+
+<%#
+  Previous implementation without a helper.
+%>
+<% if false %>
+  <turbo-stream target="<%= dom_id(@article) %>" action="remove">
+  </turbo-stream>
+<% end %>
